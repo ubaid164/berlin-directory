@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$title</title>
+<meta name="theme-color" content="#051009">
+<meta name="description" content="$description">
+<meta name="robots" content="$robots">
+<link rel="canonical" href="$url">
+<link rel="icon" href="/favicon.svg">
+<meta property="og:type" content="$kind">
+<meta property="og:site_name" content="Berlin Telegram Directory">
+<meta property="og:title" content="$title">
+<meta property="og:description" content="$description">
+<meta property="og:url" content="$url">
+<meta property="og:image" content="https://www.mickyberlingroupsl.ink/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="$title">
+<meta name="twitter:description" content="$description">
+<meta name="twitter:image" content="https://www.mickyberlingroupsl.ink/og-image.svg">
+<link rel="preload" as="image" href="/assets/berlin-background-cd32c2223137.webp">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bebas-neue-latin-a7c90c89240c.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/space-grotesk-latin-0640890476fc.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/$stylesheet">
+$schema
+</head>
+<body class="$body_class">
+<a href="#top" class="skip">Skip to content</a>
+<header>
+  <nav aria-label="Main navigation">
+    <a class="brand" href="/">
+      <span class="bear" aria-hidden="true"></span>
+      <span>Berlin <b>Telegram</b> Groups<small>Community guides · Berlin</small></span>
+    </a>
+    <div class="links">
+      <a href="/#groups" data-en="Groups" data-de="Gruppen">Groups</a>
+      <a href="/#guides" data-en="Guides" data-de="Ratgeber">Guides</a>
+      <a href="/about.html" data-en="About" data-de="Über uns">About</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/blog.html">Blog</a>
+    </div>
+    <div class="lang" role="group" aria-label="Navigation language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+    </div>
+  </nav>
+</header>
+$main
+<footer>
+  <a class="bear" href="#top" aria-label="Back to top"></a>
+  <nav aria-label="Footer">
+    <a href="/blog.html">Blog</a><a href="/sitemap.xml">Sitemap</a>
+    <a href="/about.html">About</a><a href="/contact.html">Contact</a>
+    <a href="/privacy.html">Privacy</a><a href="/terms.html">Terms of use</a>
+    <a href="/#faq">FAQ</a><a href="/disclaimer.html">Disclaimer</a>
+    <button type="button" class="safety-reopen" data-open-safety-notice>Safety notice</button>
+  </nav>
+  <p id="site-safety-notice">$safety_notice</p>
+  <p>© 2026 Berlin Telegram Directory. Independent website.</p>
+</footer>
+<script>
+{
+  const buttons = document.querySelectorAll('[data-lang]');
+  function setLanguage(lang) {
+    document.querySelectorAll('[data-en][data-de]').forEach(el => el.textContent = el.dataset[lang]);
+    buttons.forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.lang === lang));
+  }
+  let saved;
+  try { saved = localStorage.getItem('siteLang'); } catch {}
+  setLanguage(['en','de'].includes(saved) ? saved : navigator.language.startsWith('de') ? 'de' : 'en');
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    setLanguage(btn.dataset.lang);
+    try { localStorage.setItem('siteLang', btn.dataset.lang); } catch {}
+  }));
+}
+</script>
+$popup
+<script defer src="/assets/$popup_asset"></script>
+</body>
+</html>

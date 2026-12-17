@@ -91,6 +91,16 @@ assert len(descriptions) == len(set(descriptions))
 
 home = pages['index.html'][0]
 hub = pages['blog.html'][0]
+styles = '\n'.join((ROOT / 'content' / name).read_text(encoding='utf-8')
+                   for name in ('site.css', 'safety-popup.css')).encode('utf-8')
+stylesheet = 'assets/berlin-' + hashlib.sha256(styles).hexdigest()[:12] + '.css'
+assert (ROOT / stylesheet).read_bytes() == styles
+for name, (source, parsed) in pages.items():
+    assert '/' + stylesheet in parsed.urls, ('Outdated stylesheet', name)
+for number in range(1, 7):
+    assert f'#topic-{number}' in pages['index.html'][1].urls
+assert 'data-safety-demo' in home and 'data-open-safety-notice' in home
+
 for post in POSTS:
     name = post['slug'] + '.html'
     source, parsed = pages[name]

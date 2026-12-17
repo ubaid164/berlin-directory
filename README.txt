@@ -10,6 +10,13 @@ No Telegram group invitations are currently listed. Removed groups remain remove
 Published content is static HTML and deploys through the existing Vercel Git integration.
 All articles are available immediately. No scheduler, account token or deploy hook is needed.
 
+To edit the design, change content/layout.html for the shared page shell and
+content/home.html for the homepage. The builder fills the topic links and FAQ
+from the same data used for the blog and structured metadata. The shared styles
+are in content/site.css and content/safety-popup.css. Rebuild with Python 3.10+
+to generate the versioned stylesheet in assets/ and the updated HTML files.
+Run node scripts/safety-notice.test.cjs to check the safety dialog behaviour.
+
 To edit the new articles:
 1. Edit content/articles.json.
 2. Run python scripts/build-content.py from the repository folder.
