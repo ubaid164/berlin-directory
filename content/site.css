@@ -358,3 +358,51 @@ footer p { margin: 15px auto; max-width: 850px; font-size: .84rem }
   .legal-points li::before { transform: translateX(-16px) }
 }
 
+#site-cursor { display: none }
+@media (hover: hover) and (pointer: fine) {
+  html.has-site-cursor,
+  html.has-site-cursor a,
+  html.has-site-cursor button,
+  html.has-site-cursor summary,
+  html.has-site-cursor [role="button"] { cursor: none }
+  html.has-site-cursor input,
+  html.has-site-cursor textarea,
+  html.has-site-cursor select,
+  html.has-site-cursor [contenteditable] { cursor: text }
+  #site-cursor {
+    display: block;
+    position: fixed;
+    left: -100px;
+    top: -100px;
+    z-index: 2147483647;
+    width: 50px;
+    height: 50px;
+    border: 2px solid #34df16;
+    border-radius: 50%;
+    background: #061c0a33;
+    box-shadow: 0 0 16px #4aff2633;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    transition: opacity .12s ease, transform .14s ease;
+  }
+  #site-cursor.is-visible { opacity: 1 }
+  #site-cursor::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #45fa1d;
+    box-shadow: 0 0 12px #47ff2c88;
+    transform: translate(-50%, -50%);
+  }
+  #site-cursor.is-interactive { transform: translate(-50%, -50%) scale(1.16) }
+  #site-cursor.is-pressed { transform: translate(-50%, -50%) scale(.88) }
+}
+@media (prefers-reduced-motion: reduce) {
+  #site-cursor { transition: none }
+}
+

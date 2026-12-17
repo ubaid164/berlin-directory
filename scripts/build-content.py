@@ -24,6 +24,9 @@ STYLESHEET = 'berlin-' + hashlib.sha256(css).hexdigest()[:12] + '.css'
 POPUP_JS = (ROOT / 'content/safety-notice.js').read_bytes()
 POPUP_ASSET = 'safety-notice-' + hashlib.sha256(POPUP_JS).hexdigest()[:12] + '.js'
 (ROOT / 'assets' / POPUP_ASSET).write_bytes(POPUP_JS)
+CURSOR_JS = (ROOT / 'content/cursor.js').read_bytes()
+CURSOR_ASSET = 'site-cursor-' + hashlib.sha256(CURSOR_JS).hexdigest()[:12] + '.js'
+(ROOT / 'assets' / CURSOR_ASSET).write_bytes(CURSOR_JS)
 POPUP_HTML = '''<dialog id="safety-popup" class="safety-popup" aria-labelledby="safety-popup-title" aria-describedby="safety-popup-description">
 <svg class="safety-art" viewBox="0 0 170 110" aria-hidden="true"><ellipse cx="85" cy="98" rx="63" ry="7" fill="#163c20"/><circle cx="85" cy="52" r="44" fill="#193e20"/><path d="M22 87V65h12v22m7 0V53h12v34m72 0V61h10v26m7 0V71h9v16" fill="none" stroke="#78ae74" stroke-width="3"/><path d="M54 31L85 18l31 13v23c0 21-15 33-31 40-16-7-31-19-31-40z" fill="#8aff59"/><path d="M72 53l9 9 20-22" fill="none" stroke="#082210" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 28v12m-6-6h12m108-15v10m-5-5h10" stroke="#ce9aff" stroke-width="3" stroke-linecap="round"/><circle cx="139" cy="46" r="4" fill="#ce9aff"/></svg>
 <p class="safety-eyebrow">A moment for safety</p><h2 id="safety-popup-title">Before you continue</h2>
@@ -41,6 +44,7 @@ def page(slug, title, description, main, schemas, kind='website', index=True):
         schema=f'<script type="application/ld+json">{data}</script>' if schemas else '',
         stylesheet=STYLESHEET, body_class='inside' if slug else 'home', main=main,
         safety_notice=esc(SAFETY_NOTICE), popup=POPUP_HTML, popup_asset=POPUP_ASSET,
+        cursor_asset=CURSOR_ASSET,
     )
 
 
