@@ -294,3 +294,67 @@ footer p { margin: 15px auto; max-width: 850px; font-size: .84rem }
   html { scroll-behavior: smooth }
   a,button { transition: color .18s, background-color .18s, border-color .18s }
 }
+
+/* Cannabis Act information card */
+.cannabis-info {
+  background:
+    radial-gradient(circle at 92% 88%, #591d6540, transparent 31%),
+    linear-gradient(135deg, #0b1f0ef2, #030b07fb 72%);
+  border-color: #3c9d2859;
+}
+.cannabis-info::after {
+  content: '';
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  width: 16px;
+  height: 16px;
+  border: solid #82ff5878;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 5px;
+}
+.cannabis-info h2 {
+  max-width: 18ch;
+  font-size: clamp(2.45rem, 5vw, 4.4rem);
+  line-height: .96;
+  margin-bottom: 28px;
+}
+.cannabis-info .legal-intro {
+  max-width: 74ch;
+  font-size: 1.06rem;
+  line-height: 1.8;
+}
+.legal-points {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  margin: 28px 0;
+}
+.legal-points li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(175px, 235px) 1fr;
+  gap: 16px;
+  align-items: start;
+  line-height: 1.5;
+}
+.legal-points li::before {
+  content: '✦';
+  color: var(--lime);
+  position: absolute;
+  transform: translateX(-20px);
+}
+.legal-points strong { color: #c3ffae }
+.legal-points span { color: #b4c9ad }
+.cannabis-info .legal-sources {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  font-size: .9rem;
+}
+@media (max-width: 670px) {
+  .legal-points { gap: 18px; padding-left: 16px }
+  .legal-points li { grid-template-columns: 1fr; gap: 3px }
+  .legal-points li::before { transform: translateX(-16px) }
+}
+
